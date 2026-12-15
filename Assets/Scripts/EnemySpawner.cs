@@ -7,10 +7,10 @@ public class EnemySpawner : MonoBehaviour
     [Header("Spawn Settings")]
     [SerializeField] private EnemyMovements enemyMovements;
     [SerializeField] private float spawnMargin = 2f;
-    [SerializeField] private float standardDeviation = 4f;
+    [SerializeField] private float standardDeviation = 4.30f;
     [SerializeField] private float validPathRadius = 10f;
     [SerializeField] private float spawnInterval = 1f;
-    [SerializeField] private float minSpawnInterval = 0.2f;
+    [SerializeField] private float minSpawnInterval = 0.3f;
     [SerializeField] private float reduceSpawnInterval = 0.01f;
 
     private List<EnemyMovements> enemies = new List<EnemyMovements>();
@@ -19,7 +19,7 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private GameManager gameManager;
 
     [SerializeField] private float maxSpawnInterval = 1f;
-    [SerializeField] private float reviveIntervalBonus = 0.25f;
+    [SerializeField] private float reviveIntervalBonus = 0.07f;
 
     private void Update()
     {

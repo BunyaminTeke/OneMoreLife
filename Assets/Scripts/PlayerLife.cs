@@ -18,6 +18,7 @@ public class PlayerLife : MonoBehaviour
 
     public float EnergyRatio => energy / maxEnergy;
     public int ExtraLife => extraLife;
+    public event Action OnExtraLifeGained;
 
 
     private void Die()
@@ -32,7 +33,6 @@ public class PlayerLife : MonoBehaviour
         }
 
         OnDeath?.Invoke(canRevive);
-        Debug.Log("Oyuncu öldü!");
     }
 
     private void OnTriggerEnter(Collider other)
@@ -65,11 +65,13 @@ public class PlayerLife : MonoBehaviour
             return;
 
         energy += energyPerCollectible;
-        Debug.Log(energy);
+
         if (energy >= maxEnergy)
         {
             extraLife++;
             energy = 0f;
+
+            OnExtraLifeGained?.Invoke();
         }
     }
 }

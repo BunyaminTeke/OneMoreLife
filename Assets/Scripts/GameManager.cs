@@ -1,12 +1,13 @@
 using UnityEngine;
 using System.Collections;
+using System;
 
 public class GameManager : MonoBehaviour
 {
 
     private bool isGameRunning = true;
     [SerializeField] private float survivalTime = 0f;
-    [SerializeField] private float reviveDuration = 1f;
+    [SerializeField] private float reviveDuration = 2f;
     public bool IsGameRunning => isGameRunning;
     public float SurvivalTime => survivalTime;
     [SerializeField] private PlayerLife playerLife;
@@ -17,8 +18,10 @@ public class GameManager : MonoBehaviour
     [SerializeField] private int collectibleScore = 50;
 
     private float score = 0f;
-
+    public event Action OnGameOver;
     public int Score => Mathf.FloorToInt(score);
+    public event Action<int> OnReviveCountdown;
+    public event Action OnReviveCompleted;
 
 
     void Update()
@@ -74,7 +77,10 @@ public class GameManager : MonoBehaviour
         }
         else
         {
-            Debug.Log("Game Over");
+            enemySpawner.ClearAllEnemies();
+            collectibleSpawner.ClearAllCollectibles();
+
+            OnGameOver?.Invoke();
         }
     }
 
@@ -89,8 +95,20 @@ public class GameManager : MonoBehaviour
 
         playerLife.Revive();
 
-        yield return new WaitForSeconds(reviveDuration);
+        float remainingTime = reviveDuration;
+
+        while (remainingTime > 0f)
+        {
+            OnReviveCountdown?.Invoke(
+                Mathf.CeilToInt(remainingTime));
+
+            yield return null;
+
+            remainingTime -= Time.deltaTime;
+        }
 
         isGameRunning = true;
+
+        OnReviveCompleted?.Invoke();
     }
 }

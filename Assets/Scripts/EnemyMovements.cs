@@ -47,7 +47,6 @@ public class EnemyMovements : MonoBehaviour
         if (direction == Vector3.zero)
         {
             direction = new Vector3(1f, 0f, 1f);
-            Debug.LogWarning("Geçersiz düşman yönü! Varsayılan yön kullanıldı.");
         }
 
         moveDirection = direction.normalized;
