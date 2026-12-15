@@ -19,7 +19,7 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private GameManager gameManager;
 
     [SerializeField] private float maxSpawnInterval = 1f;
-    [SerializeField] private float reviveIntervalBonus = 0.07f;
+    [SerializeField] private float reviveIntervalBonus = 0.06f;
 
     private void Update()
     {

@@ -2648,12 +2648,12 @@ MonoBehaviour:
   spawnMargin: 2
   standardDeviation: 4.35
   validPathRadius: 10
-  spawnInterval: 0.35
+  spawnInterval: 1
   minSpawnInterval: 0.3
   reduceSpawnInterval: 0.01
   gameManager: {fileID: 51749119}
   maxSpawnInterval: 1
-  reviveIntervalBonus: 0.05
+  reviveIntervalBonus: 0.06
 --- !u!1 &1158825228
 GameObject:
   m_ObjectHideFlags: 0
@@ -3530,7 +3530,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.71
+  m_Volume: 0.48
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -4857,9 +4857,9 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: a0eecfc35b81fe94f844268da945ac12, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.24
+  m_Volume: 0.231
   m_Pitch: 1
   Loop: 1
   Mute: 0
