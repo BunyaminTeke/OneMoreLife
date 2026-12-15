@@ -1,3 +1,4 @@
+using System;
 using Unity.Collections.Tests.CoreCLR.TestJobs;
 using UnityEngine;
 
@@ -10,10 +11,17 @@ public class EnemyMovements : MonoBehaviour
     public float DestroyDistance => destroyDistance;
     private Vector3 moveDirection;
 
+    public event Action<EnemyMovements> EnemyDestroyed;
+
     void Update()
     {
         HandleMove();
         CheckDestroyDistance();
+    }
+
+    private void OnDestroy()
+    {
+        EnemyDestroyed?.Invoke(this);
     }
 
     private void CheckDestroyDistance()

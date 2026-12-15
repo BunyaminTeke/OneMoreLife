@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class EnemySpawner : MonoBehaviour
 {
@@ -12,12 +13,20 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private float minSpawnInterval = 0.2f;
     [SerializeField] private float reduceSpawnInterval = 0.01f;
 
+    private List<EnemyMovements> enemies = new List<EnemyMovements>();
+
     private float spawnTimer = 0f;
-    private float generalTimer = 0f; // Bunu bütün oyunda kullanacağım oyuncu kaç saniye hayatta kaldığını da görebilecek
-    public float GeneralTimer => generalTimer;
+    [SerializeField] private GameManager gameManager;
+
+    [SerializeField] private float maxSpawnInterval = 1f;
+    [SerializeField] private float reviveIntervalBonus = 0.25f;
 
     private void Update()
     {
+
+        if (!gameManager.IsGameRunning)
+            return;
+
         HandleSpawning();
         HandleDifficulty();
     }
@@ -56,19 +65,15 @@ public class EnemySpawner : MonoBehaviour
 
     private Vector3 GetRandomGaussianPosition()
     {
-        // Uniform rastgele sayılar
         float uniform1 = Random.Range(0.000001f, 1f);
         float uniform2 = Random.Range(0f, 1f);
-
-        // Yarıçap ve açı
+        
         float radius = Mathf.Sqrt(-2f * Mathf.Log(uniform1));
         float angle = 2f * Mathf.PI * uniform2;
 
-        // Normal dağılımlı koordinatlar
         float normalX = radius * Mathf.Cos(angle);
         float normalZ = radius * Mathf.Sin(angle);
 
-        // Standart sapmanın uygulanması
         normalX *= standardDeviation;
         normalZ *= standardDeviation;
 
@@ -123,6 +128,34 @@ public class EnemySpawner : MonoBehaviour
             Quaternion.identity
         );
 
+        enemies.Add( enemy );
+        enemy.EnemyDestroyed += RemoveDestroyedEnemy;
         enemy.Initialize(moveDirection);
+    }
+
+    private void RemoveDestroyedEnemy(EnemyMovements enemy)
+    {
+        enemy.EnemyDestroyed -= RemoveDestroyedEnemy;
+        enemies.Remove(enemy);
+    }
+    public void ClearAllEnemies()
+    {
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            if (enemies[i] != null)
+            {
+                enemies[i].EnemyDestroyed -= RemoveDestroyedEnemy;
+                Destroy(enemies[i].gameObject);
+            }
+        }
+
+        enemies.Clear();
+    }
+
+    public void ReduceDifficulty()
+    {
+        spawnInterval += reviveIntervalBonus;
+        spawnInterval = Mathf.Min(spawnInterval, maxSpawnInterval);
+        spawnTimer = 0f;
     }
 }
