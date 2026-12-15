@@ -8,15 +8,36 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private float spawnMargin = 2f;
     [SerializeField] private float standardDeviation = 4f;
     [SerializeField] private float validPathRadius = 10f;
+    [SerializeField] private float spawnInterval = 1f;
+    [SerializeField] private float minSpawnInterval = 0.2f;
+    [SerializeField] private float reduceSpawnInterval = 0.01f;
+
+    private float spawnTimer = 0f;
+    private float generalTimer = 0f; // Bunu bütün oyunda kullanacağım oyuncu kaç saniye hayatta kaldığını da görebilecek
+    public float GeneralTimer => generalTimer;
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            SpawnEnemy();
-        }
+        HandleSpawning();
+        HandleDifficulty();
     }
 
+    private void HandleDifficulty()
+    {
+        spawnInterval -= reduceSpawnInterval * Time.deltaTime;
+        spawnInterval = Mathf.Max(minSpawnInterval, spawnInterval);
+    }
+
+    private void HandleSpawning()
+    {
+        spawnTimer += Time.deltaTime;
+
+        if (spawnTimer >= spawnInterval)
+        {
+            SpawnEnemy();
+            spawnTimer -= spawnInterval;
+        }
+    }
     private Vector3 GetSpawnPosition()
     {
         float randomAngle = Random.Range(0f, 2f * Mathf.PI);
@@ -53,6 +74,7 @@ public class EnemySpawner : MonoBehaviour
 
         return new Vector3(normalX, 0.5f, normalZ);
     }
+
     private Vector3 GetValidTargetPosition(Vector3 spawnPosition)
     {
         for (int i = 0; i < 20; i++)

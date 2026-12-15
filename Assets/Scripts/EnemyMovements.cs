@@ -5,6 +5,7 @@ public class EnemyMovements : MonoBehaviour
 {
     [Header("Enemy Movements Settings")]
     [SerializeField] private float moveSpeed = 4f;
+    [SerializeField] private float rotationSpeed = 360f;
     [SerializeField] private float destroyDistance = 20f;
     public float DestroyDistance => destroyDistance;
     private Vector3 moveDirection;

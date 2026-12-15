@@ -10,12 +10,14 @@ public class PlayerMovements : MonoBehaviour
     private Vector3 moveDirection;
     private Vector3 cameraForward;
     private Vector3 cameraRight;
-
-
     private Rigidbody rb;
+
+    private PlayerLife playerLife;
+
 
     void Awake()
     {
+        playerLife = GetComponent<PlayerLife>();
         rb = GetComponent<Rigidbody>();
         CalculateCameraDirections();
     }
@@ -32,6 +34,9 @@ public class PlayerMovements : MonoBehaviour
 
     private void HandleMove()
     {
+        if (playerLife.IsDead)
+            return;
+
         Vector3 newPosition = rb.position + moveDirection * Time.fixedDeltaTime * moveSpeed;
 
         newPosition.x = Mathf.Clamp(newPosition.x, -movementLimit, movementLimit);
@@ -55,6 +60,9 @@ public class PlayerMovements : MonoBehaviour
 
     private void ReadInput()
     {
+        if (playerLife.IsDead)
+            return;
+
         float horizontal = Input.GetAxisRaw("Horizontal");
         float vertical = Input.GetAxisRaw("Vertical");
 
